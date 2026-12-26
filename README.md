@@ -5,11 +5,12 @@
 https://user-images.githubusercontent.com/30833773/125276948-220a9480-e311-11eb-823d-12ac39f43f14.mp4
 
 - bootanimations plugin for enso
-- convert gifs to rcf using the tool in /pc/
-  - ImageMagick and gzip required
-  - run "mkanim -help" to get the list of available commands
+- convert gifs to rcf using the tool in `vita-bootanim/source/pc/` (prebuilt in `vita-bootanim/build/`)
+  - **ImageMagick 7+** (`magick` command, Q8 or Q16/Q16-HDRI supported; legacy `convert` is no longer needed) and **gzip** (compatible with both `1.3.12` and `>= 1.6`) required in `PATH`
+  - see [vita-bootanim/README.md](vita-bootanim/README.md) for setup, usage, building instructions, and Windows troubleshooting
+  - run `mkanim -help` to get the list of available options
   - max animation size: 108MiB
-  - put boot.rcf in ur0:tai/
+  - put `boot.rcf` in `ur0:tai/`
 - faulty animations can be skipped by holding LTrigger
   - try setting a lower priority and optimizing the animation
 - you can configure the boot animation in "settings->theme & background"

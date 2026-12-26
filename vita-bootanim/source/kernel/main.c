@@ -35,7 +35,7 @@ int ungzip_frame(void *dst, void *src, uint32_t size, int clean_cache) {
 	if (*(uint32_t*)src != 0x8088b1f)
 		return -1;
 	uint32_t data_mv = 23;
-	if (*(uint8_t*)(src + 17) != 0x2E && (data_mv = 24, *(uint8_t*)(src + 18) != 0x2E) && (data_mv = 25, *(uint8_t*)(src + 18) != 0x2E))
+	if (*(uint8_t*)(src + 17) != 0x2E && (data_mv = 24, *(uint8_t*)(src + 18) != 0x2E) && (data_mv = 25, *(uint8_t*)(src + 19) != 0x2E))
 		return -2;
 	uint32_t out_size = *(uint32_t*)(src + size - 4);
 	if (ksceDeflateDecompress(dst, out_size, src + data_mv, NULL) < 0)
@@ -55,6 +55,8 @@ int init_bootanim(const char *path) {
 	optp.attr = 2;
 	optp.paddr = 0x20000000;
 	anim_block_id = ksceKernelAllocMemBlock("bootanim", 0x6020D006, (stat.st_size + 0xffff) & 0xffff0000, &optp);
+	if (anim_block_id < 0)
+		return -2;
 	ksceKernelGetMemBlockBase(anim_block_id, (void**)&animation);
 	if (animation == NULL)
 		return -2;
@@ -75,6 +77,8 @@ int init_bootanim(const char *path) {
 	optp.attr = 2;
 	optp.paddr = 0x1C000000;
 	sram_block_id = ksceKernelAllocMemBlock("sramNT", (header->cache) ? 0x6020D006 : 0x60208006, 0x200000, &optp);
+	if (sram_block_id < 0)
+		return -5;
 	ksceKernelGetMemBlockBase(sram_block_id, (void**)&camsram);
 	if (camsram == NULL)
 		return -5;
@@ -88,6 +92,8 @@ int init_bootanim(const char *path) {
 		optp.alignment = 0x100000;
 		optp.paddr = 0;
 		fb_block_id = ksceKernelAllocMemBlock("phycont_anim", (header->cache) ? 0x6020D006 : 0x60208006, 0x400000, &optp);
+		if (fb_block_id < 0)
+			return -6;
 		ksceKernelGetMemBlockBase(fb_block_id, (void**)&framebuffer[0]);
 		if (framebuffer[0] == NULL)
 			return -6;

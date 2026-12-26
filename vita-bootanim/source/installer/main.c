@@ -50,6 +50,7 @@ int fap(const char *from, const char *to) {
    
 	fclose(fp);
 	fclose(pFile);
+	free(pbf);
 	return 1;
 }
 
@@ -141,6 +142,7 @@ int installVBAnimC() {
 	fwrite(pbf, 1, psz, pFile);
 	fclose(pFile);
 	free(pbf);
+	return 0;
 }
 
 void copyVBAnim(void) {
